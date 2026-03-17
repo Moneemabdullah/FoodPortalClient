@@ -1,4 +1,4 @@
-# FoodPortal - Frontend Client
+# FoodPortal Frontend
 
 A production-ready Next.js frontend for the FoodPortal food delivery platform.
 
@@ -10,25 +10,6 @@ A production-ready Next.js frontend for the FoodPortal food delivery platform.
 - **State Management**: Zustand (client) + React Query (server)
 - **Forms**: React Hook Form + Zod
 - **HTTP Client**: Axios
-
-## Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-│   ├── (auth)/         # Login, Register
-│   ├── admin/          # Admin dashboard
-│   ├── provider/       # Provider dashboard
-│   ├── meals/          # Browse & details
-│   ├── providers/      # Provider profiles
-│   ├── orders/         # Customer orders
-│   ├── cart/           # Shopping cart
-│   └── checkout/       # Checkout
-├── components/         # Reusable UI components
-├── services/           # API service functions
-├── store/              # Zustand stores (auth, cart)
-└── types/              # TypeScript types
-```
 
 ## Getting Started
 
@@ -43,8 +24,8 @@ src/
 # Install dependencies
 npm install
 
-# Create environment file (already done)
-# NEXT_PUBLIC_API_URL=http://localhost:4040
+# Create environment file
+cp .env.example .env.local
 
 # Run development server
 npm run dev
@@ -60,19 +41,19 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - Browse provider profiles
 
 ### Customer
-- Shopping cart
+- Shopping cart (Zustand persisted)
 - Checkout & order placement
-- Order tracking
+- Order tracking with status updates
 - Profile management
 - Reviews
 
 ### Provider
-- Dashboard with stats
+- Dashboard with statistics
 - Manage meals (CRUD)
 - View & update order status
 
 ### Admin
-- Dashboard with stats
+- Dashboard with statistics
 - Manage users
 - Manage orders
 - Manage categories
@@ -92,6 +73,28 @@ The frontend communicates with the backend running on `http://localhost:4040`:
 - Authentication via BetterAuth (cookies)
 - REST API endpoints under `/api/v1/*`
 - Session-based authentication
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js App Router pages
+│   ├── (auth)/         # Login, Register
+│   ├── admin/          # Admin dashboard
+│   ├── provider/       # Provider dashboard
+│   ├── meals/          # Browse & details
+│   ├── providers/      # Provider profiles
+│   ├── orders/         # Customer orders
+│   ├── cart/           # Shopping cart
+│   └── checkout/       # Checkout
+├── components/         # Reusable UI components
+│   └── ui/            # shadcn/daisyUI components
+├── hooks/              # React Query hooks
+├── lib/                # Utilities
+├── services/           # API service functions
+├── store/              # Zustand stores
+└── types/              # TypeScript types
+```
 
 ## Environment Variables
 
