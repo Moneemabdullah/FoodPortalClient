@@ -5,3 +5,4 @@ export { Toast } from "./toast";
 export { MealCard } from "./meal-card";
 export { CategoryCard } from "./category-card";
 export { ProviderCard } from "./provider-card";
+export { ProtectedRoute } from "./protected-route";
