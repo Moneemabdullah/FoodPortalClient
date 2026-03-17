@@ -1,3 +1,18 @@
-export * from "./api-client";
-export * from "./utils";
-export * from "./helpers";
+export const API_ENDPOINTS = {
+  AUTH: {
+    SIGN_IN: "/api/auth/sign-in/email",
+    SIGN_UP: "/api/auth/sign-up/email",
+    SIGN_OUT: "/api/auth/sign-out",
+    GET_SESSION: "/api/auth/get-session",
+  },
+  USERS: "/api/v1/users",
+  MEALS: "/api/v1/meals",
+  CATEGORIES: "/api/v1/categories",
+  PROVIDERS: "/api/v1/provider-profiles",
+  ORDERS: "/api/v1/orders",
+  ORDER_ITEMS: "/api/v1/order-items",
+  REVIEWS: "/api/v1/reviews",
+} as const;
+
+export { API_ENDPOINTS };
+export * from "./config";
