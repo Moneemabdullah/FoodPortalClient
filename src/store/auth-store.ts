@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { User, Role } from "@/types";
+import { User } from "@/types/user";
+import { Role } from "@/types/user";
 import { authService, SignInData, SignUpData } from "@/services/auth.service";
 
 interface AuthState {

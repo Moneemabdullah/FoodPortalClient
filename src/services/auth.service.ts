@@ -1,5 +1,6 @@
 import axios from "axios";
-import { User, SessionResponse, Role } from "@/types";
+import { User, SessionResponse } from "@/types/user";
+import { Role } from "@/types/user";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4040";
 

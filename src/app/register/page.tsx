@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store";
-import { Role } from "@/types";
+import { Role } from "@/types/user";
 import { Mail, Lock, Eye, EyeOff, User, Loader2 } from "lucide-react";
 
 export default function RegisterPage() {

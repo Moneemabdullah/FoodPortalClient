@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store";
-import { Role } from "@/types";
+import { Role } from "@/types/user";
 import { useEffect } from "react";
 
 interface ProtectedRouteProps {

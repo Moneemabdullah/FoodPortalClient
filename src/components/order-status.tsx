@@ -1,6 +1,6 @@
 "use client";
 
-import { Order, OrderStatus } from "@/types";
+import { Order, OrderStatus } from "@/types/order";
 import { Clock, CheckCircle, XCircle, Truck, ChefHat } from "lucide-react";
 
 interface OrderStatusBadgeProps {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore, useCartStore } from "@/store";
-import { Role } from "@/types";
+import { Role } from "@/types/user";
 import { ShoppingCart, User, LogOut, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
