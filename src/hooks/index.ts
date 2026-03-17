@@ -3,3 +3,4 @@ export { useOrders, useOrder, useProviderOrders, useCreateOrder, useUpdateOrderS
 export { useUsers, useUser, useUpdateUser, useDeleteUser } from "./use-users";
 export { useCategories, useCategory, useCreateCategory, useUpdateCategory, useDeleteCategory } from "./use-categories";
 export { useProviders, useProvider, useCreateProvider, useUpdateProvider, useRateProvider } from "./use-providers";
+export { useReviews, useReview, useMealReviews, useCreateReview, useUpdateReview, useDeleteReview } from "./use-reviews";
