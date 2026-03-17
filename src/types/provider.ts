@@ -1,0 +1,39 @@
+import { User } from "./user";
+
+export interface Location {
+  id: string;
+  village?: string;
+  thana: string;
+  district: string;
+}
+
+export interface ProviderProfile {
+  id: string;
+  ownerId: string;
+  restaurantName: string;
+  description?: string;
+  isApproved: boolean;
+  locationId?: string;
+  createdAt: string;
+  updatedAt: string;
+  owner?: User;
+  location?: Location;
+  meals?: any[];
+  averageRating?: number;
+  ratingCount?: number;
+}
+
+export interface CreateProviderProfileInput {
+  restaurantName: string;
+  description?: string;
+  locationId?: string;
+}
+
+export interface ProviderRating {
+  id: string;
+  providerId: string;
+  userId: string;
+  rating: number;
+  createdAt: string;
+  updatedAt: string;
+}

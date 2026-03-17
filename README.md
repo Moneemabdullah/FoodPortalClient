@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FoodPortal - Frontend Client
+
+A production-ready Next.js frontend for the FoodPortal food delivery platform.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: TailwindCSS + daisyUI + shadcn/ui
+- **State Management**: Zustand (client) + React Query (server)
+- **Forms**: React Hook Form + Zod
+- **HTTP Client**: Axios
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js App Router pages
+│   ├── (auth)/         # Login, Register
+│   ├── admin/          # Admin dashboard
+│   ├── provider/       # Provider dashboard
+│   ├── meals/          # Browse & details
+│   ├── providers/      # Provider profiles
+│   ├── orders/         # Customer orders
+│   ├── cart/           # Shopping cart
+│   └── checkout/       # Checkout
+├── components/         # Reusable UI components
+├── services/           # API service functions
+├── store/              # Zustand stores (auth, cart)
+└── types/              # TypeScript types
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- Backend server running on http://localhost:4040
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Create environment file (already done)
+# NEXT_PUBLIC_API_URL=http://localhost:4040
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Public
+- Browse meals with filters (category, price, search)
+- View meal details
+- Browse provider profiles
 
-## Learn More
+### Customer
+- Shopping cart
+- Checkout & order placement
+- Order tracking
+- Profile management
+- Reviews
 
-To learn more about Next.js, take a look at the following resources:
+### Provider
+- Dashboard with stats
+- Manage meals (CRUD)
+- View & update order status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin
+- Dashboard with stats
+- Manage users
+- Manage orders
+- Manage categories
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## User Roles
 
-## Deploy on Vercel
+| Role | Description |
+|------|-------------|
+| CUSTOMER | Can browse, order, and track meals |
+| PROVIDER | Can manage meals and update orders |
+| ADMIN | Full access to all features |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The frontend communicates with the backend running on `http://localhost:4040`:
+
+- Authentication via BetterAuth (cookies)
+- REST API endpoints under `/api/v1/*`
+- Session-based authentication
+
+## Environment Variables
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4040
+```
+
+## License
+
+MIT
