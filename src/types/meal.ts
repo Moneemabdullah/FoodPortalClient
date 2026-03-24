@@ -28,7 +28,7 @@ export interface CreateMealInput {
   title: string;
   description?: string;
   price: number;
-  image?: string;
+  image?: string | File | null;
   categoryId: string;
 }
 

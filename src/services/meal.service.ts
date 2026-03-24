@@ -11,6 +11,48 @@ interface MealFilters {
   limit?: number;
 }
 
+type MealMutationData = CreateMealInput | UpdateMealInput | FormData;
+
+const isFileValue = (value: unknown): value is File => {
+    return typeof File !== "undefined" && value instanceof File;
+};
+
+const buildMealMutationPayload = (data: MealMutationData) => {
+    if (data instanceof FormData) {
+        return {
+            payload: data,
+            isMultipart: true,
+        };
+    }
+
+    if (!isFileValue(data.image)) {
+        return {
+            payload: data,
+            isMultipart: false,
+        };
+    }
+
+    const formData = new FormData();
+
+    Object.entries(data).forEach(([key, value]) => {
+        if (value === undefined || value === null) {
+            return;
+        }
+
+        if (isFileValue(value)) {
+            formData.append(key, value);
+            return;
+        }
+
+        formData.append(key, String(value));
+    });
+
+    return {
+        payload: formData,
+        isMultipart: true,
+    };
+};
+
 export const mealService = {
   async getAll(filters: MealFilters = {}) {
     const params = new URLSearchParams();
@@ -37,12 +79,36 @@ export const mealService = {
   },
 
   async create(data: CreateMealInput) {
-    const response = await apiClient.post<ApiResponse<Meal>>("/meals", data);
+    const { payload, isMultipart } = buildMealMutationPayload(data);
+
+    const response = await apiClient.post<ApiResponse<Meal>>(
+        "/meals",
+        payload,
+        isMultipart
+            ? {
+                  headers: {
+                      "Content-Type": "multipart/form-data",
+                  },
+              }
+            : undefined,
+    );
     return response.data;
   },
 
   async update(data: UpdateMealInput) {
-    const response = await apiClient.patch<ApiResponse<Meal>>(`/meals/${data.id}`, data);
+    const { payload, isMultipart } = buildMealMutationPayload(data);
+
+    const response = await apiClient.patch<ApiResponse<Meal>>(
+        `/meals/${data.id}`,
+        payload,
+        isMultipart
+            ? {
+                  headers: {
+                      "Content-Type": "multipart/form-data",
+                  },
+              }
+            : undefined,
+    );
     return response.data;
   },
 
