@@ -1,5 +1,6 @@
 import { Category } from "./category";
 import { ProviderProfile } from "./provider";
+import { Review } from "./review";
 
 export interface Meal {
   id: string;

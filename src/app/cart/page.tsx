@@ -18,7 +18,7 @@ export default function CartPage() {
           <div className="max-w-md mx-auto text-center py-16">
             <ShoppingBag className="w-24 h-24 text-gray-300 mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Your cart is empty</h1>
-            <p className="text-gray-500 mb-6">Looks like you haven't added any meals yet</p>
+            <p className="text-gray-500 mb-6">Looks like you haven&apos;t added any meals yet</p>
             <Link href="/meals" className="btn btn-primary">
               Browse Meals
             </Link>
@@ -72,7 +72,7 @@ export default function CartPage() {
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
-                  <<div className="text-right">
+                  <div className="text-right">
                     <p className="font-bold text-lg">
                       ${(item.meal.price * item.quantity).toFixed(2)}
                     </p>

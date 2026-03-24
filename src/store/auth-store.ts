@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { User } from "@/types/user";
-import { Role } from "@/types/user";
 import { authService, SignInData, SignUpData } from "@/services/auth.service";
 
 interface AuthState {
@@ -26,8 +25,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       await authService.getSession();
       const user = await authService.getCurrentUser();
       set({ user, isLoading: false });
-    } catch (error: any) {
-      const message = error.response?.data?.message || "Login failed";
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const message = err.response?.data?.message || "Login failed";
       set({ error: message, isLoading: false });
       throw error;
     }
@@ -40,8 +40,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       await authService.getSession();
       const user = await authService.getCurrentUser();
       set({ user, isLoading: false });
-    } catch (error: any) {
-      const message = error.response?.data?.message || "Registration failed";
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const message = err.response?.data?.message || "Registration failed";
       set({ error: message, isLoading: false });
       throw error;
     }
@@ -52,7 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       await authService.signOut();
       set({ user: null, isLoading: false });
-    } catch (error) {
+    } catch {
       set({ isLoading: false });
     }
   },
@@ -62,7 +63,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       const user = await authService.getCurrentUser();
       set({ user, isLoading: false });
-    } catch (error) {
+    } catch {
       set({ user: null, isLoading: false });
     }
   },

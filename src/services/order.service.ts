@@ -1,5 +1,5 @@
 import apiClient from "@/lib/api-client";
-import { Order, OrderStatus, ApiResponse, CreateOrderInput } from "@/types";
+import { Order, OrderStatus, ApiResponse, CreateOrderInput, PaginatedResponse } from "@/types";
 
 interface OrderFilters {
   userId?: string;
@@ -16,7 +16,7 @@ export const orderService = {
     if (filters.page) params.append("page", String(filters.page));
     if (filters.limit) params.append("limit", String(filters.limit));
 
-    const response = await apiClient.get<any>(`/orders?${params.toString()}`);
+    const response = await apiClient.get<PaginatedResponse<Order>>(`/orders?${params.toString()}`);
     return response.data;
   },
 
@@ -26,12 +26,20 @@ export const orderService = {
   },
 
   async getByProvider(providerId: string) {
-    const response = await apiClient.get<any>(`/orders/provider/${providerId}`);
+    const response = await apiClient.get<ApiResponse<Order[]>>(`/orders/provider/${providerId}`);
     return response.data;
   },
 
   async create(data: CreateOrderInput) {
-    const response = await apiClient.post<ApiResponse<Order>>("/orders", data);
+    const orderPayload = {
+      items: data.items.map((item) => ({
+        mealId: item.mealId,
+        quantity: item.quantity,
+        price: item.price || 0,
+      })),
+      totalAmount: data.totalAmount || 0,
+    };
+    const response = await apiClient.post<ApiResponse<Order>>("/orders", orderPayload);
     return response.data;
   },
 

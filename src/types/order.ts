@@ -14,7 +14,7 @@ export interface Order {
   totalAmount: number;
   createdAt: string;
   updatedAt?: string;
-  user?: any;
+  user?: { id: string; name?: string; email?: string };
   orderItems?: OrderItem[];
 }
 
@@ -24,14 +24,16 @@ export interface OrderItem {
   mealId: string;
   quantity: number;
   price: number;
-  meal?: any;
+  meal?: { id: string; title: string; image?: string };
 }
 
 export interface CreateOrderInput {
   items: {
     mealId: string;
     quantity: number;
+    price?: number;
   }[];
+  totalAmount?: number;
 }
 
 export interface CreateOrderItemInput {

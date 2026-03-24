@@ -1,5 +1,5 @@
 import apiClient from "@/lib/api-client";
-import { Review, CreateReviewInput, ApiResponse, ReviewSummary } from "@/types";
+import { Review, CreateReviewInput, ApiResponse } from "@/types";
 
 export const reviewService = {
   async getAll() {
@@ -13,7 +13,7 @@ export const reviewService = {
   },
 
   async getByMeal(mealId: string) {
-    const response = await apiClient.get<any>(`/reviews/meal/${mealId}`);
+    const response = await apiClient.get<ApiResponse<Review[]>>(`/reviews/meal/${mealId}`);
     return response.data;
   },
 

@@ -27,8 +27,8 @@ export default function MealDetailPage() {
           mealService.getById(mealId),
           reviewService.getByMeal(mealId),
         ]);
-        setMeal(mealRes.data);
-        setReviews(reviewsRes.data || []);
+        setMeal(mealRes.data ?? null);
+        setReviews(reviewsRes.data ?? []);
       } catch (error) {
         console.error("Error fetching meal:", error);
       } finally {

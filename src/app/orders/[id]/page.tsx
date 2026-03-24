@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, Link } from "next/navigation";
+import { useParams } from "next/navigation";
+import Link from "next/link";
 import { orderService } from "@/services";
 import { Order, OrderStatus } from "@/types";
 import { Loader2, Clock, CheckCircle, XCircle, Truck, ChefHat, ArrowLeft } from "lucide-react";
@@ -17,7 +18,7 @@ export default function OrderDetailPage() {
     const fetchOrder = async () => {
       try {
         const res = await orderService.getById(orderId);
-        setOrder(res.data);
+        setOrder(res.data ?? null);
       } catch (error) {
         console.error("Error fetching order:", error);
       } finally {

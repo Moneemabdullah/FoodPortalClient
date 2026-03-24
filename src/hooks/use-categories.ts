@@ -29,7 +29,7 @@ export function useCreateCategory() {
 export function useUpdateCategory() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => categoryService.update(id, data),
+    mutationFn: ({ id, data }: { id: string; data: { name?: string; description?: string } }) => categoryService.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["categories"] });
     },

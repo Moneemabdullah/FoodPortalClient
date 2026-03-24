@@ -14,5 +14,4 @@ export const API_ENDPOINTS = {
   REVIEWS: "/api/v1/reviews",
 } as const;
 
-export { API_ENDPOINTS };
 export * from "./config";

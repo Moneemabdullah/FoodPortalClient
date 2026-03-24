@@ -38,7 +38,7 @@ export function useCreateReview() {
 export function useUpdateReview() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => reviewService.update(id, data),
+    mutationFn: ({ id, data }: { id: string; data: { rating?: number; comment?: string } }) => reviewService.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["reviews"] });
     },

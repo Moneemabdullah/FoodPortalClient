@@ -22,7 +22,7 @@ export const mealService = {
     if (filters.page) params.append("page", String(filters.page));
     if (filters.limit) params.append("limit", String(filters.limit));
 
-    const response = await apiClient.get<any>(`/meals?${params.toString()}`);
+    const response = await apiClient.get<PaginatedResponse<Meal>>(`/meals?${params.toString()}`);
     return response.data;
   },
 
@@ -32,12 +32,7 @@ export const mealService = {
   },
 
   async getByProvider(providerId: string) {
-    const response = await apiClient.get<any>(`/meals/provider/${providerId}`);
-    return response.data;
-  },
-
-  async getByCategory(categoryId: string) {
-    const response = await apiClient.get<any>(`/meals/category/${categoryId}`);
+    const response = await apiClient.get<ApiResponse<Meal[]>>(`/meals/provider/${providerId}`);
     return response.data;
   },
 

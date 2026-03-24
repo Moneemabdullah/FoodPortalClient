@@ -1,5 +1,7 @@
 import { User } from "./user";
 
+import { Meal } from "./meal";
+
 export interface Location {
   id: string;
   village?: string;
@@ -18,7 +20,7 @@ export interface ProviderProfile {
   updatedAt: string;
   owner?: User;
   location?: Location;
-  meals?: any[];
+  meals?: Meal[];
   averageRating?: number;
   ratingCount?: number;
 }

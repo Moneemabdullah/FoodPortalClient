@@ -31,14 +31,16 @@ export default function CheckoutPage() {
         items: items.map((item) => ({
           mealId: item.meal.id,
           quantity: item.quantity,
+          price: item.meal.price,
         })),
+        totalAmount: finalTotal,
       };
 
       await orderService.create(orderData);
       clearCart();
       router.push("/orders");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to place order");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to place order");
     } finally {
       setLoading(false);
     }

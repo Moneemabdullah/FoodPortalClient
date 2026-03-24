@@ -1,4 +1,5 @@
 import { providerService } from "@/services";
+import { CreateProviderProfileInput, ProviderProfile } from "@/types";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useProviders() {
@@ -19,7 +20,7 @@ export function useProvider(id: string) {
 export function useCreateProvider() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: any) => providerService.create(data),
+    mutationFn: (data: CreateProviderProfileInput) => providerService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["providers"] });
     },
@@ -29,7 +30,7 @@ export function useCreateProvider() {
 export function useUpdateProvider() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => providerService.update(id, data),
+    mutationFn: ({ id, data }: { id: string; data: Partial<ProviderProfile> }) => providerService.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["providers"] });
     },

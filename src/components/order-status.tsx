@@ -1,7 +1,7 @@
 "use client";
 
 import { Order, OrderStatus } from "@/types/order";
-import { Clock, CheckCircle, XCircle, Truck, ChefHat } from "lucide-react";
+import { Clock, CheckCircle, XCircle, Truck, ChefHat, LucideIcon } from "lucide-react";
 
 interface OrderStatusBadgeProps {
   status: OrderStatus;
@@ -9,7 +9,7 @@ interface OrderStatusBadgeProps {
 }
 
 export function OrderStatusBadge({ status, showIcon = true }: OrderStatusBadgeProps) {
-  const config: Record<OrderStatus, { label: string; className: string; icon: any }> = {
+  const config: Record<OrderStatus, { label: string; className: string; icon: LucideIcon }> = {
     [OrderStatus.PENDING]: {
       label: "Pending",
       className: "badge-warning",
