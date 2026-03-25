@@ -38,19 +38,23 @@ export default function CartPage() {
           <div className="lg:col-span-2 space-y-4">
             {items.map((item) => (
               <div key={item.meal.id} className="card bg-base-100 shadow-lg">
-                <div className="card-body flex flex-row items-center gap-4">
+                  <div className="card-body flex flex-row items-center gap-4">
                   <div className="w-24 h-24 bg-base-200 rounded-lg overflow-hidden flex-shrink-0">
                     {item.meal.image ? (
                       <img
                         src={item.meal.image}
                         alt={item.meal.title}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          target.style.display = "none";
+                          target.nextElementSibling?.classList.remove("hidden");
+                        }}
                       />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl">🍽️</span>
-                      </div>
-                    )}
+                    ) : null}
+                    <div className={`w-full h-full flex items-center justify-center ${item.meal.image ? "hidden" : ""}`}>
+                      <span className="text-3xl">🍽️</span>
+                    </div>
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-lg">{item.meal.title}</h3>

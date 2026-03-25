@@ -82,12 +82,20 @@ export default function MealDetailPage() {
           <div className="card bg-base-100 shadow-lg">
             <figure className="h-96">
               {meal.image ? (
-                <img src={meal.image} alt={meal.title} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full bg-base-200 flex items-center justify-center">
-                  <span className="text-8xl">🍽️</span>
-                </div>
-              )}
+                <img 
+                  src={meal.image} 
+                  alt={meal.title} 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.style.display = "none";
+                    target.nextElementSibling?.classList.remove("hidden");
+                  }}
+                />
+              ) : null}
+              <div className={`w-full h-full bg-base-200 flex items-center justify-center ${meal.image ? "hidden" : ""}`}>
+                <span className="text-8xl">🍽️</span>
+              </div>
             </figure>
           </div>
 

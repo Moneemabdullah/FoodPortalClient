@@ -14,6 +14,7 @@ export interface ProviderProfile {
   ownerId: string;
   restaurantName: string;
   description?: string;
+  image?: string;
   isApproved: boolean;
   locationId?: string;
   createdAt: string;

@@ -72,10 +72,7 @@ export function Navbar() {
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
-                    <Link
-                        href="/"
-                        className="flex items-center gap-2 flex-shrink-0"
-                    >
+                    <Link href="/" className="flex items-center gap-2 shrink-0">
                         <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center shadow-md">
                             <span className="text-white font-bold text-xl">
                                 F
@@ -195,20 +192,24 @@ export function Navbar() {
                                         }
                                         className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
                                     >
-                                        <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-md overflow-hidden">
+                                        <div className="w-8 h-8 bg-linear-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-md overflow-hidden">
                                             {user.image ? (
                                                 <img
                                                     src={user.image}
                                                     alt={user.name}
                                                     className="w-full h-full object-cover"
+                                                    onError={(e) => {
+                                                        const target = e.currentTarget;
+                                                        target.style.display = "none";
+                                                        target.nextElementSibling?.classList.remove("hidden");
+                                                    }}
                                                 />
-                                            ) : (
-                                                <span className="text-white text-sm font-bold">
-                                                    {user.name
-                                                        .charAt(0)
-                                                        .toUpperCase()}
-                                                </span>
-                                            )}
+                                            ) : null}
+                                            <span className={`text-white text-sm font-bold ${user.image ? "hidden" : ""}`}>
+                                                {user.name
+                                                    .charAt(0)
+                                                    .toUpperCase()}
+                                            </span>
                                         </div>
                                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                             {user.name}
@@ -299,7 +300,7 @@ export function Navbar() {
                     <div className="sm:hidden mt-4 pb-4 space-y-2">
                         {user && (
                             <div className="px-4 py-3 border-b border-gray-200 dark:border-slate-700 flex items-center gap-3">
-                                <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-md overflow-hidden flex-shrink-0">
+                                <div className="w-10 h-10 bg-linear-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-md overflow-hidden shrink-0">
                                     {user.image ? (
                                         <img
                                             src={user.image}

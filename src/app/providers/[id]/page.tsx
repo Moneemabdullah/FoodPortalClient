@@ -201,12 +201,16 @@ export default function ProviderDetailPage() {
                                             src={meal.image}
                                             alt={meal.title}
                                             className="w-full h-full object-cover"
+                                            onError={(e) => {
+                                                const target = e.currentTarget;
+                                                target.style.display = "none";
+                                                target.nextElementSibling?.classList.remove("hidden");
+                                            }}
                                         />
-                                    ) : (
-                                        <div className="w-full h-full bg-base-200 flex items-center justify-center">
-                                            <span className="text-4xl">🍽️</span>
-                                        </div>
-                                    )}
+                                    ) : null}
+                                    <div className={`w-full h-full bg-base-200 flex items-center justify-center ${meal.image ? "hidden" : ""}`}>
+                                        <span className="text-4xl">🍽️</span>
+                                    </div>
                                 </figure>
                                 <div className="card-body">
                                     <h3 className="card-title text-lg">

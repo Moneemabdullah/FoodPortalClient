@@ -9,6 +9,25 @@ interface ProviderCardProps {
 export function ProviderCard({ provider }: ProviderCardProps) {
   return (
     <Link href={`/providers/${provider.id}`} className="card bg-base-200 shadow-lg hover:shadow-xl transition-shadow">
+      <figure className="h-40 overflow-hidden bg-base-100">
+        {provider.image ? (
+          <img
+            src={provider.image}
+            alt={provider.restaurantName}
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              const target = e.currentTarget;
+              target.style.display = "none";
+              target.nextElementSibling?.classList.remove("hidden");
+            }}
+          />
+        ) : null}
+        <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-400 to-orange-600 ${provider.image ? "hidden" : ""}`}>
+          <span className="text-5xl text-white font-bold">
+            {provider.restaurantName.charAt(0).toUpperCase()}
+          </span>
+        </div>
+      </figure>
       <div className="card-body">
         <div className="flex items-start justify-between">
           <div>

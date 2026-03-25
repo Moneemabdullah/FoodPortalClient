@@ -151,12 +151,20 @@ function MealsContent() {
               >
                 <figure className="h-48 overflow-hidden">
                   {meal.image ? (
-                    <img src={meal.image} alt={meal.title} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full bg-base-200 flex items-center justify-center">
-                      <span className="text-4xl">🍽️</span>
-                    </div>
-                  )}
+                    <img 
+                      src={meal.image} 
+                      alt={meal.title} 
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.style.display = "none";
+                        target.nextElementSibling?.classList.remove("hidden");
+                      }}
+                    />
+                  ) : null}
+                  <div className={`w-full h-full bg-base-200 flex items-center justify-center ${meal.image ? "hidden" : ""}`}>
+                    <span className="text-4xl">🍽️</span>
+                  </div>
                 </figure>
                 <div className="card-body">
                   <h3 className="card-title text-lg">{meal.title}</h3>

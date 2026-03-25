@@ -308,12 +308,16 @@ export default function ProviderMealsPage() {
                                                             src={meal.image}
                                                             alt={meal.title}
                                                             className="w-full h-full object-cover"
+                                                            onError={(e) => {
+                                                                const target = e.currentTarget;
+                                                                target.style.display = "none";
+                                                                target.nextElementSibling?.classList.remove("hidden");
+                                                            }}
                                                         />
-                                                    ) : (
-                                                        <div className="w-full h-full flex items-center justify-center">
-                                                            🍽️
-                                                        </div>
-                                                    )}
+                                                    ) : null}
+                                                    <div className={`w-full h-full flex items-center justify-center ${meal.image ? "hidden" : ""}`}>
+                                                        🍽️
+                                                    </div>
                                                 </div>
                                             </TableCell>
                                             <TableCell className="font-semibold">

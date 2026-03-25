@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Meal } from "@/types";
+import { getImageWithFallback, isValidImageUrl } from "@/lib/image-utils";
 
 interface MealCardProps {
   meal: Meal;
@@ -7,11 +8,23 @@ interface MealCardProps {
 }
 
 export function MealCard({ meal, showProvider = false }: MealCardProps) {
+  const imageUrl = getImageWithFallback(meal.image, "meal");
+  const hasValidImage = isValidImageUrl(meal.image);
+
   return (
     <Link href={`/meals/${meal.id}`} className="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow">
       <figure className="h-48 overflow-hidden">
-        {meal.image ? (
-          <img src={meal.image} alt={meal.title} className="w-full h-full object-cover" />
+        {hasValidImage ? (
+          <img 
+            src={imageUrl} 
+            alt={meal.title} 
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              const target = e.currentTarget;
+              target.style.display = "none";
+              target.nextElementSibling?.classList.remove("hidden");
+            }}
+          />
         ) : (
           <div className="w-full h-full bg-base-200 flex items-center justify-center">
             <span className="text-4xl">🍽️</span>

@@ -20,12 +20,16 @@ export function CartItemCard({ item, onUpdateQuantity, onRemove }: CartItemCardP
               src={item.meal.image}
               alt={item.meal.title}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                const target = e.currentTarget;
+                target.style.display = "none";
+                target.nextElementSibling?.classList.remove("hidden");
+              }}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <span className="text-3xl">🍽️</span>
-            </div>
-          )}
+          ) : null}
+          <div className={`w-full h-full flex items-center justify-center ${item.meal.image ? "hidden" : ""}`}>
+            <span className="text-3xl">🍽️</span>
+          </div>
         </div>
         <div className="flex-1">
           <h3 className="font-semibold text-lg">{item.meal.title}</h3>
