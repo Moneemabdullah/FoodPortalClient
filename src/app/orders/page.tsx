@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useAuthStore } from "@/store";
 import { orderService } from "@/services";
 import { Order, OrderStatus } from "@/types";
-import { Loader2, Clock, CheckCircle, XCircle, Truck, ChefHat } from "lucide-react";
+import { Clock, CheckCircle, XCircle, Truck, ChefHat } from "lucide-react";
 
 export default function OrdersPage() {
   const { user } = useAuthStore();

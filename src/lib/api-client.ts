@@ -1,7 +1,6 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import { API_BASE_URL } from "@/lib/config";
 import { ApiError } from "@/types";
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4040";
 
 export const apiClient = axios.create({
   baseURL: `${API_BASE_URL}/api/v1`,

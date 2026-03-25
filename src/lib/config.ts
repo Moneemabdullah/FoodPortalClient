@@ -1,4 +1,8 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4040";
+const envApiBaseUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+
+export const API_BASE_URL =
+    envApiBaseUrl ||
+    (process.env.NODE_ENV === "development" ? "http://localhost:4040" : "");
 
 export const APP_NAME = "FoodPortal";
 export const APP_DESCRIPTION = "Best food delivery platform";

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { categoryService } from "@/services";
 import { Category } from "@/types";
 import { Edit2, Loader2, Plus, Trash2 } from "lucide-react";
@@ -155,9 +156,9 @@ export default function AdminCategoriesPage() {
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="description">Description</Label>
-                                <textarea
+                                <Textarea
                                     id="description"
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 min-h-20 resize-none"
+                                    className="min-h-20 resize-none"
                                     placeholder="Category description"
                                     value={formData.description}
                                     onChange={(e) =>

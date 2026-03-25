@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { mealService } from "@/services";
-import { Meal, CreateMealInput, UpdateMealInput } from "@/types";
+import { CreateMealInput, UpdateMealInput } from "@/types";
 
 export function useMeals(filters?: Parameters<typeof mealService.getAll>[0]) {
   return useQuery({

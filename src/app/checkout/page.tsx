@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCartStore, useAuthStore } from "@/store";
 import { orderService } from "@/services";
-import { Loader2, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 export default function CheckoutPage() {
   const router = useRouter();

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { mealService, categoryService } from "@/services";
 import { Meal, Category } from "@/types";
-import { Search, Filter, Star, Loader2 } from "lucide-react";
+import { Search, Filter } from "lucide-react";
 
 function MealsContent() {
   const searchParams = useSearchParams();

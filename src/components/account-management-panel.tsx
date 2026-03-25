@@ -145,7 +145,7 @@ export function AccountManagementPanel() {
                                     name: e.target.value,
                                 }))
                             }
-                            className="input input-bordered w-full focus:border-orange-400 focus:ring-orange-400/20"
+                            className="input input-bordered w-full"
                             placeholder="Your name"
                             required
                         />
@@ -166,7 +166,7 @@ export function AccountManagementPanel() {
                                         phone: e.target.value,
                                     }))
                                 }
-                                className="input input-bordered w-full focus:border-orange-400"
+                                className="input input-bordered w-full"
                                 placeholder="Contact number"
                             />
                         </div>
@@ -180,7 +180,7 @@ export function AccountManagementPanel() {
                                 type="email"
                                 value={user.email}
                                 disabled
-                                className="input input-bordered w-full bg-muted/40 text-muted-foreground cursor-not-allowed"
+                                className="input input-bordered w-full cursor-not-allowed bg-muted/40 text-muted-foreground"
                             />
                         </div>
                     </div>

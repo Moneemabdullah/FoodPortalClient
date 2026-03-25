@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
     Table,
     TableBody,
@@ -184,9 +185,9 @@ export default function ProviderMealsPage() {
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="description">Description</Label>
-                                <textarea
+                                <Textarea
                                     id="description"
-                                    className="w-full min-h-20 rounded-md border border-input px-3 py-2 text-sm"
+                                    className="min-h-20"
                                     value={formData.description}
                                     onChange={(e) =>
                                         setFormData({
@@ -216,7 +217,7 @@ export default function ProviderMealsPage() {
                                 <Label htmlFor="category">Category</Label>
                                 <select
                                     id="category"
-                                    className="w-full h-9 rounded-md border border-input bg-background px-3 text-sm"
+                                    className="select select-bordered h-9"
                                     value={formData.categoryId}
                                     onChange={(e) =>
                                         setFormData({

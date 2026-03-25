@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { CartItem } from "@/store/cart-store";
 

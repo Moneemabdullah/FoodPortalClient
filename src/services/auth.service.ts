@@ -1,8 +1,7 @@
 import axios from "axios";
 import { User, SessionResponse } from "@/types/user";
 import { Role } from "@/types/user";
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4040";
+import { API_BASE_URL } from "@/lib/config";
 
 const authClient = axios.create({
   baseURL: `${API_BASE_URL}/api/auth`,
@@ -44,7 +43,7 @@ export const authService = {
     try {
       const response = await authClient.get("/get-session");
       return response.data;
-    } catch (error) {
+    } catch {
       return null;
     }
   },

@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "@/context";
 import { useToast } from "@/context/toast-context";
 import { useAuthStore, useCartStore } from "@/store";
 import { Role } from "@/types/user";
@@ -14,7 +13,6 @@ export function Navbar() {
     const router = useRouter();
     const { user, signOut, fetchUser } = useAuthStore();
     const { getItemCount } = useCartStore();
-    const { theme, toggleTheme } = useTheme();
     const { addToast } = useToast();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);

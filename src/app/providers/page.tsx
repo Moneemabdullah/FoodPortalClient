@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { providerService } from "@/services";
 import { ProviderProfile } from "@/types";
-import { MapPin, Star, Loader2 } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 
 export default function ProvidersPage() {
   const [providers, setProviders] = useState<ProviderProfile[]>([]);

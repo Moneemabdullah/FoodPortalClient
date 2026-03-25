@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { categoryService } from "@/services";
 import { Category } from "@/types";
-import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface CategoryFilterProps {
   selectedCategory?: string;

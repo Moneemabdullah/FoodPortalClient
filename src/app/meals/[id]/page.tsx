@@ -6,7 +6,7 @@ import Link from "next/link";
 import { mealService, reviewService } from "@/services";
 import { useCartStore } from "@/store";
 import { Meal, Review } from "@/types";
-import { Star, ShoppingCart, MapPin, Loader2, Minus, Plus } from "lucide-react";
+import { Star, ShoppingCart, MapPin, Minus, Plus } from "lucide-react";
 
 export default function MealDetailPage() {
   const params = useParams();

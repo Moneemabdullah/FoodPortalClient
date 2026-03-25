@@ -16,6 +16,7 @@ import {
 import { Order } from "@/types";
 import {
     BriefcaseBusiness,
+    type LucideIcon,
     Loader2,
     ShoppingBag,
     Tag,
@@ -129,22 +130,22 @@ export default function AdminDashboardPage() {
             {/* Quick Navigation Links */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                 <ManagementLink
-                    href="/dashboard/admin/users"
+                    href="/deshboard/Admin-deshboard/users"
                     title="User Management"
                     description="View and manage platform users"
                 />
                 <ManagementLink
-                    href="/dashboard/admin/providers"
+                    href="/deshboard/Admin-deshboard/providers"
                     title="Provider Management"
                     description="Review and onboard food providers"
                 />
                 <ManagementLink
-                    href="/dashboard/admin/orders"
+                    href="/deshboard/Admin-deshboard/orders"
                     title="Order Tracking"
                     description="Monitor all customer orders"
                 />
                 <ManagementLink
-                    href="/dashboard/admin/categories"
+                    href="/deshboard/Admin-deshboard/categories"
                     title="Category Hub"
                     description="Add and maintain meal categories"
                 />
@@ -162,7 +163,7 @@ function StatCard({
 }: {
     title: string;
     value: string | number;
-    icon: any;
+    icon: LucideIcon;
     iconClass: string;
 }) {
     return (

@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { orderService } from "@/services";
 import { Order, OrderStatus } from "@/types";
-import { Loader2, Clock, CheckCircle, XCircle, Truck, ChefHat, ArrowLeft } from "lucide-react";
+import { Clock, CheckCircle, XCircle, Truck, ChefHat, ArrowLeft } from "lucide-react";
 
 export default function OrderDetailPage() {
   const params = useParams();
