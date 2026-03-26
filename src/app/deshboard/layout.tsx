@@ -65,7 +65,7 @@ export default function DeshboardLayout({
 
     if (isLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen items-center justify-center bg-base-200">
                 <div className="h-10 w-10 animate-spin rounded-full border-b-2 border-primary" />
             </div>
         );
@@ -73,7 +73,7 @@ export default function DeshboardLayout({
 
     if (!user) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50">
+            <div className="flex min-h-screen items-center justify-center bg-base-200">
                 <div className="text-center space-y-3">
                     <h2 className="text-xl font-semibold">
                         Authentication required
@@ -96,18 +96,18 @@ export default function DeshboardLayout({
 
     return (
         <SidebarProvider>
-            <div className="min-h-screen flex w-full bg-slate-50">
+            <div className="flex min-h-screen w-full bg-base-200 text-foreground">
                 <AdminSidebar />
                 <AdminSidebar
                     open={sidebarOpen}
                     onClose={() => setSidebarOpen(false)}
                     isMobile
                 />
-                <SidebarInset className="min-h-screen">
+                <SidebarInset className="min-h-screen bg-base-200">
                     <AdminHeader
                         onMenuClick={() => setSidebarOpen((prev) => !prev)}
                     />
-                    <main className="flex-1 overflow-auto">
+                    <main className="flex-1 overflow-auto bg-base-200">
                         <div className="mx-auto w-full max-w-7xl p-4 lg:p-8">
                             {children}
                         </div>

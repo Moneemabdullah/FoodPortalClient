@@ -51,23 +51,30 @@ export function AdminSidebar({
     };
 
     const sidebarContent = (
-        <div className="flex flex-col h-full">
-            <div className="flex items-center justify-between p-4 border-b">
-                <h1 className="text-base font-semibold text-sidebar-foreground">
+        <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+            <div className="border-b border-sidebar-border p-4">
+                <div className="flex items-center justify-between gap-3">
+                    <div>
+                        <p className="text-xs font-medium uppercase tracking-[0.24em] text-sidebar-foreground/60">
+                            Food Portal
+                        </p>
+                        <h1 className="mt-1 text-base font-semibold text-sidebar-foreground">
                     {user?.role === Role.ADMIN
                         ? "Admin Console"
                         : user?.role === Role.PROVIDER
                           ? "Provider Console"
                           : "Customer Console"}
-                </h1>
+                        </h1>
+                    </div>
                 {isMobile && onClose && (
                     <button
                         onClick={onClose}
-                        className="text-sidebar-foreground/80 hover:bg-sidebar-accent p-1 rounded"
+                        className="rounded p-1 text-sidebar-foreground/80 hover:bg-sidebar-accent"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 )}
+                </div>
             </div>
 
             <SidebarContent className="p-2">
@@ -80,7 +87,7 @@ export function AdminSidebar({
                                 <SidebarMenuButton
                                     isActive={active}
                                     className={cn(
-                                        "h-10",
+                                        "h-auto min-h-11 px-3 py-2 text-sidebar-foreground",
                                         active && "font-semibold",
                                     )}
                                     render={
@@ -99,10 +106,11 @@ export function AdminSidebar({
                 </SidebarMenu>
             </SidebarContent>
 
-            <SidebarFooter className="border-t p-2">
+            <SidebarFooter className="border-t border-sidebar-border p-2">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton
+                            className="text-sidebar-foreground"
                             render={
                                 <button type="button" onClick={handleSignOut}>
                                     <LogOut className="h-4 w-4" />
@@ -129,7 +137,7 @@ export function AdminSidebar({
             >
                 <div
                     className={cn(
-                        "fixed left-0 top-0 h-full w-72 bg-background border-r z-50 transition-transform duration-300",
+                        "fixed left-0 top-0 z-50 h-full w-72 border-r border-sidebar-border bg-sidebar transition-transform duration-300",
                         open ? "translate-x-0" : "-translate-x-full",
                     )}
                     onClick={(e) => e.stopPropagation()}
@@ -140,5 +148,5 @@ export function AdminSidebar({
         );
     }
 
-    return <Sidebar>{sidebarContent}</Sidebar>;
+    return <Sidebar className="border-r border-sidebar-border">{sidebarContent}</Sidebar>;
 }
