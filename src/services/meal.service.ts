@@ -25,20 +25,34 @@ const buildMealMutationPayload = (data: MealMutationData) => {
         };
     }
 
-    if (!isFileValue(data.image)) {
+    const normalizedData = Object.fromEntries(
+        Object.entries(data).filter(([key, value]) => {
+            if (key === "id") {
+                return false;
+            }
+
+            if (value === undefined || value === null) {
+                return false;
+            }
+
+            if (typeof value === "string" && value.trim() === "") {
+                return false;
+            }
+
+            return true;
+        }),
+    );
+
+    if (!isFileValue(normalizedData.image)) {
         return {
-            payload: data,
+            payload: normalizedData,
             isMultipart: false,
         };
     }
 
     const formData = new FormData();
 
-    Object.entries(data).forEach(([key, value]) => {
-        if (value === undefined || value === null) {
-            return;
-        }
-
+    Object.entries(normalizedData).forEach(([key, value]) => {
         if (isFileValue(value)) {
             formData.append(key, value);
             return;
